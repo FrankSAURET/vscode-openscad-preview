@@ -1,13 +1,14 @@
 name: Release
 
-# Runs on every push to main and releases whenever package.json carries a
-# version that has not been tagged yet — whether that bump came from merging the
-# Changesets "Release" PR (see version.yml) or from a hand-edited package.json +
-# CHANGELOG. Also dispatchable manually to retry a release that failed early.
+# NEUTRALISÉ le 02/12/2026 : plus de déclenchement automatique, lancement manuel seul.
+# Ce flux d'origine (thijsdaniels) publiait par PAT (VSCE_PAT, OVSX_PAT), et ces jetons sont
+# supprimés : les étapes de publication sont retirées. La publication passe désormais par
+# .github/workflows/publier.yml (Trusted Publishing, OIDC, étiquette v<version> posée par
+# « npm run publier »).
+# Le déclencheur « push sur main » est retiré car le travail Release posait lui-même l'étiquette
+# v<version> : il aurait devancé « npm run publier » (étiquette déjà existante) sans lancer publier.yml.
+# Reste utilisable à la main pour créer une version GitHub avec son .vsix joint.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -70,14 +71,4 @@ jobs:
           asset: ${{ steps.build.outputs.vsix }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Publish to VS Code Marketplace
-        uses: ./.github/actions/publish-vsce
-        with:
-          vsix: ${{ steps.build.outputs.vsix }}
-          token: ${{ secrets.VSCE_PAT }}
-
-      - name: Publish to Open VSX
-        uses: ./.github/actions/publish-ovsx
-        with:
-          vsix: ${{ steps.build.outputs.vsix }}
-          token: ${{ secrets.OVSX_PAT }}
+      # Publication Marketplace / Open VSX par PAT retirée le 02/12/2026 : voir publier.yml.

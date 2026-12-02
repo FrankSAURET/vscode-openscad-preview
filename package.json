@@ -4,7 +4,7 @@
   "description": "%extension.description%",
   "publisher": "electropol-fr",
   "version": "2026.10.0",
-  "buildNumber": 17,
+  "buildNumber": 18,
   "icon": "icon.png",
   "author": "Thijs Daniels, Frank SAURET",
   "license": "MIT",
@@ -25,7 +25,8 @@
     "format": "prettier --write .",
     "icons": "tsx ./scripts/generate-icons.ts",
     "test": "node ./dist/test/runTest.js",
-    "update": "npx npm-check-updates@latest -u -i"
+    "update": "npx npm-check-updates@latest -u -i",
+    "publier": "node scripts/publier.mjs"
   },
   "extensionPack": [
     "Leathong.openscad-language-support"
@@ -47,9 +48,11 @@
     "@types/vscode": "^1.105.1",
     "@types/vscode-webview": "^1.57.5",
     "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "4.1.1",
     "esbuild": "^0.28.0",
     "eslint": "^10.3.0",
     "jiti": "^2.7.0",
+    "ovsx": "1.3.0",
     "prettier": "^3.8.3",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",

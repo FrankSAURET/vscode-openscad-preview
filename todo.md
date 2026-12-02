@@ -1,5 +1,14 @@
 # À faire
 
+# v2026.10.0.18
+
+1. ✅ Publication par Trusted Publishing (OIDC), plus aucun PAT : flux `.github/workflows/publier.yml` (déclenché par une étiquette `v<version>`, environnement `marketplace`, Marketplace puis Open VSX, `--skip-duplicate`), recopié de Kablix.
+2. ✅ `@vscode/vsce` figée à `4.1.1` (échange OIDC avec `api-version`) et `ovsx` à `1.3.0` en devDependencies exactes.
+3. ✅ Script `npm run publier` (`scripts/publier.mjs`, `OPTIONS_PAQUET = []`) : vérifie puis pose et envoie l'étiquette ; `--dry-run` construit le `.vsix`.
+4. ✅ `release.yml` neutralisé : étapes de publication par PAT retirées, déclencheur « push sur main » retiré (il posait lui-même l'étiquette `v<version>`), lancement manuel seul. Actions locales `publish-vsce` / `publish-ovsx` marquées abandonnées.
+5. ✅ `CLAUDE.md` : section « Publication — Trusted Publishing, AUCUN PAT ».
+6. ⏳ Frank : politiques Trusted Publishing à enregistrer sur la Marketplace (éditeur electropol-fr) et sur open-vsx.org — dépôt `FrankSAURET/vscode-openscad-preview`, flux `publier.yml`, environnement `marketplace`.
+
 # v2026.10.0.17
 
 1. ✅ Bouton Réglages : identifiant de l'extension lu à l'exécution (`extensions.all`, comparaison sur `extensionUri`) au lieu de `@ext:electropol-fr.openscad-preview-fr` écrit en dur. Marche aussi dans l'original.

@@ -1,3 +1,5 @@
+# ABANDONNÉ le 02/12/2026 : publication par PAT (OVSX_PAT supprimé). Plus appelé par aucun flux.
+# La publication passe par .github/workflows/publier.yml (Trusted Publishing, OIDC).
 name: Publish to Open VSX
 description: Publish a packaged extension to the Open VSX registry. Skips when no token is provided.
 

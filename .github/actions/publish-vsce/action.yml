@@ -1,3 +1,5 @@
+# ABANDONNÉ le 02/12/2026 : publication par PAT (VSCE_PAT supprimé). Plus appelé par aucun flux.
+# La publication passe par .github/workflows/publier.yml (Trusted Publishing, OIDC).
 name: Publish to VS Code Marketplace
 description: Publish a packaged extension to the Visual Studio Marketplace. Skips when no token is provided.
 
